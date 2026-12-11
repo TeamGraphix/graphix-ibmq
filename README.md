@@ -17,6 +17,20 @@ install with `pip`
  $ pip install graphix[extra]
 ``` -->
 
+## Development
+
+This project uses [uv](https://docs.astral.sh/uv/) to manage dependencies and run tests.
+
+Install the project and its dependencies:
+```
+uv sync
+```
+
+Run the tests:
+```
+uv run pytest
+```
+
 ## License
 
 [Apache License 2.0](LICENSE)

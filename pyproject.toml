@@ -1,6 +1,52 @@
+[project]
+name = "graphix_ibmq"
+version = "0.0.4"
+description = "IBMQ interface for graphix library, the MBQC compiler "
+readme = "README.md"
+license = { text = "Apache License 2.0" }
+authors = [{ name = "Daichi Sasaki" }, { name = "Shinichi Sunami", email = "shinichi.sunami@gmail.com" }]
+maintainers = [{ name = "Daichi Sasaki" }, { name = "Shinichi Sunami", email = "shinichi.sunami@gmail.com" }]
+requires-python = ">=3.14"
+dependencies = [
+    "numpy",
+    "qiskit>=1.2.2",
+    "qiskit-ibm-runtime",
+    "qiskit-aer>=0.18.4",
+    "graphix>=0.4.1",
+    "pydantic-core>=2.50.5",
+    "symengine>=0.15.0",
+]
+classifiers = [
+        "Development Status :: 4 - Beta",
+        "Environment :: Console",
+        "Intended Audience :: Science/Research",
+        "Programming Language :: Python :: 3.14",
+        "License :: OSI Approved :: Apache Software License",
+        "Operating System :: OS Independent",
+        "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.urls]
+Homepage = "https://graphix.readthedocs.io"
+"Bug Tracker" = "https://github.com/TeamGraphix/graphix-ibmq/issues"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["graphix_ibmq*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "graphix_ibmq.version.__version__" }
+
+[tool.pytest.ini_options]
+markers = ["integration"]
+
+[tool.uv.extra-build-dependencies]
+ibm-platform-services = ["setuptools<81"]
+ibm-cloud-sdk-core = ["setuptools<81"]
+
 [build-system]
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
-[tool.pytest.ini_options]
-markers = ["integration"]
